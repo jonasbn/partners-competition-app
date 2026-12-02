@@ -319,6 +319,19 @@ export default {
     }
   },
   "tournament": {
+    "champion": {
+      "title": "Partners Sommerturnering 2026 — Slutresultater",
+      "concluded": "Turnering Afsluttet",
+      "dateRange": "{{start}} – {{end}}",
+      "totalGames": "{{count}} spil spillet",
+      "champion": "Mester",
+      "bestTeam": "Bedste Hold",
+      "points": "point",
+      "wins": "sejre",
+      "winRate": "sejrs rate",
+      "gamesPlayed": "spil spillet",
+      "noData": "Ingen turnerings data tilgængelig"
+    },
     "summaryCards": {
       "error": "Fejl ved indlæsning af statistikker",
       "currentLeader": {
