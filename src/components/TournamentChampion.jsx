@@ -5,7 +5,7 @@ import { getLeaderboardData, getTeamStatistics } from '../utils/dataUtils';
 import SimpleAvatarWithHover from './SimpleAvatarWithHover';
 import { getRankBasedAvatar } from '../utils/simpleAvatarUtils';
 
-const TournamentChampion2025 = ({ gameData }) => {
+const TournamentChampion = ({ gameData, year }) => {
   const { t } = useTranslation();
 
   const { champion, bestTeam, totalGames, dateRange, dataError } = React.useMemo(() => {
@@ -45,7 +45,7 @@ const TournamentChampion2025 = ({ gameData }) => {
   if (dataError) {
     return (
       <div className="alert alert-danger mb-4">
-        <strong>{t('tournament2025.noData')}:</strong> {dataError}
+        <strong>{t('tournamentChampion.noData')}:</strong> {dataError}
       </div>
     );
   }
@@ -57,16 +57,16 @@ const TournamentChampion2025 = ({ gameData }) => {
   return (
     <div className="card border-warning mb-4 champion-banner">
       <div className="card-header bg-warning text-dark text-center py-3">
-        <h2 className="mb-1 fw-bold">{t('tournament2025.title')}</h2>
+        <h2 className="mb-1 fw-bold">{t('tournamentChampion.title', { year })}</h2>
         <div className="d-flex justify-content-center align-items-center gap-3 flex-wrap">
-          <span className="badge bg-dark fs-6">{t('tournament2025.concluded')}</span>
+          <span className="badge bg-dark fs-6">{t('tournamentChampion.concluded')}</span>
           {dateRange && (
             <span className="text-dark">
-              {t('tournament2025.dateRange', { start: dateRange.start, end: dateRange.end })}
+              {t('tournamentChampion.dateRange', { start: dateRange.start, end: dateRange.end })}
             </span>
           )}
           <span className="text-dark fw-semibold">
-            {t('tournament2025.totalGames', { count: totalGames })}
+            {t('tournamentChampion.totalGames', { count: totalGames })}
           </span>
         </div>
       </div>
@@ -78,7 +78,7 @@ const TournamentChampion2025 = ({ gameData }) => {
           <div className="col-md-5">
             <div className="card h-100 border-success text-center shadow-sm">
               <div className="card-header bg-success text-white">
-                <h4 className="mb-0">🏆 {t('tournament2025.champion')}</h4>
+                <h4 className="mb-0">🏆 {t('tournamentChampion.champion')}</h4>
               </div>
               <div className="card-body d-flex flex-column align-items-center justify-content-center py-4">
                 <div className="mb-3">
@@ -92,19 +92,19 @@ const TournamentChampion2025 = ({ gameData }) => {
                 <div className="display-5 text-success fw-bold mb-1">
                   {champion.cumulativeScore}
                 </div>
-                <div className="text-muted mb-3">{t('tournament2025.points')}</div>
+                <div className="text-muted mb-3">{t('tournamentChampion.points')}</div>
                 <div className="d-flex gap-4 text-center">
                   <div>
                     <div className="h5 mb-0">{champion.wins}</div>
-                    <small className="text-muted">{t('tournament2025.wins')}</small>
+                    <small className="text-muted">{t('tournamentChampion.wins')}</small>
                   </div>
                   <div>
                     <div className="h5 mb-0">{(champion.winRate || 0).toFixed(1)}%</div>
-                    <small className="text-muted">{t('tournament2025.winRate')}</small>
+                    <small className="text-muted">{t('tournamentChampion.winRate')}</small>
                   </div>
                   <div>
                     <div className="h5 mb-0">{champion.gamesPlayed}</div>
-                    <small className="text-muted">{t('tournament2025.gamesPlayed')}</small>
+                    <small className="text-muted">{t('tournamentChampion.gamesPlayed')}</small>
                   </div>
                 </div>
               </div>
@@ -115,7 +115,7 @@ const TournamentChampion2025 = ({ gameData }) => {
           <div className="col-md-5">
             <div className="card h-100 border-warning text-center shadow-sm">
               <div className="card-header bg-warning text-dark">
-                <h4 className="mb-0">🥇 {t('tournament2025.bestTeam')}</h4>
+                <h4 className="mb-0">🥇 {t('tournamentChampion.bestTeam')}</h4>
               </div>
               <div className="card-body d-flex flex-column align-items-center justify-content-center py-4">
                 <div className="mb-3 d-flex gap-3 justify-content-center">
@@ -132,19 +132,19 @@ const TournamentChampion2025 = ({ gameData }) => {
                 <div className="display-5 fw-bold mb-1">
                   {bestTeam.wins}
                 </div>
-                <div className="text-muted mb-3">{t('tournament2025.wins')}</div>
+                <div className="text-muted mb-3">{t('tournamentChampion.wins')}</div>
                 <div className="d-flex gap-4 text-center">
                   <div>
                     <div className="h5 mb-0">{bestTeam.totalPoints}</div>
-                    <small className="text-muted">{t('tournament2025.points')}</small>
+                    <small className="text-muted">{t('tournamentChampion.points')}</small>
                   </div>
                   <div>
                     <div className="h5 mb-0">{(bestTeam.winRate || 0).toFixed(1)}%</div>
-                    <small className="text-muted">{t('tournament2025.winRate')}</small>
+                    <small className="text-muted">{t('tournamentChampion.winRate')}</small>
                   </div>
                   <div>
                     <div className="h5 mb-0">{bestTeam.gamesPlayed}</div>
-                    <small className="text-muted">{t('tournament2025.gamesPlayed')}</small>
+                    <small className="text-muted">{t('tournamentChampion.gamesPlayed')}</small>
                   </div>
                 </div>
               </div>
@@ -157,8 +157,9 @@ const TournamentChampion2025 = ({ gameData }) => {
   );
 };
 
-TournamentChampion2025.propTypes = {
+TournamentChampion.propTypes = {
   gameData: PropTypes.arrayOf(PropTypes.object).isRequired,
+  year: PropTypes.number.isRequired,
 };
 
-export default TournamentChampion2025;
+export default TournamentChampion;

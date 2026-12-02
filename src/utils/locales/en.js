@@ -287,8 +287,8 @@ export default {
       "noGames": "No recent games"
     }
   },
-  "tournament2025": {
-    "title": "Partners Tournament 2025 — Final Results",
+  "tournamentChampion": {
+    "title": "Partners Tournament {{year}} — Final Results",
     "concluded": "Tournament Concluded",
     "dateRange": "{{start}} – {{end}}",
     "totalGames": "{{count}} games played",
