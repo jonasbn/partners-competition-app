@@ -248,6 +248,17 @@ body.dark-theme {
   color: white;
 }
 
+/* Final-results banners (season and summer tournament). The light frame was
+   an inline style, which the dark theme could not override, leaving a pale
+   cream border around the dark inner cards. */
+.champion-banner {
+  background: var(--bs-warning-bg-subtle, #fff9e6);
+}
+
+.dark-theme .champion-banner {
+  background: #2b2512;
+}
+
 .list-group-item {
   background-color: var(--card-bg);
   color: var(--text-color);

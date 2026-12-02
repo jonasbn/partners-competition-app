@@ -55,7 +55,7 @@ const TournamentChampion2025 = ({ gameData }) => {
   }
 
   return (
-    <div className="card border-warning mb-4" style={{ background: 'var(--bs-warning-bg-subtle, #fff9e6)' }}>
+    <div className="card border-warning mb-4 champion-banner">
       <div className="card-header bg-warning text-dark text-center py-3">
         <h2 className="mb-1 fw-bold">{t('tournament2025.title')}</h2>
         <div className="d-flex justify-content-center align-items-center gap-3 flex-wrap">
