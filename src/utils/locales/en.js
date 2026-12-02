@@ -319,10 +319,23 @@ export default {
     }
   },
   "tournament": {
+    "champion": {
+      "title": "Partners Summer Tournament 2026 — Final Results",
+      "concluded": "Tournament Concluded",
+      "dateRange": "{{start}} – {{end}}",
+      "totalGames": "{{count}} games played",
+      "champion": "Champion",
+      "bestTeam": "Best Team",
+      "points": "points",
+      "wins": "wins",
+      "winRate": "win rate",
+      "gamesPlayed": "games played",
+      "noData": "No tournament data available"
+    },
     "summaryCards": {
       "error": "Error loading statistics",
       "currentLeader": {
-        "title": "Current Leader",
+        "title": "Champion",
         "totalPoints": "Total Points",
         "ofMaxScore": "of max score",
         "gamesPlayed": "games played",

@@ -8,6 +8,7 @@ import SimpleTeamStatistics from './components/SimpleTeamStatistics';
 import SimplePlayerPerformance from './components/SimplePlayerPerformance';
 import SimpleGamesCalendar from './components/SimpleGamesCalendar';
 import TournamentChampion2025 from './components/TournamentChampion2025';
+import SummerTournamentChampion from './components/SummerTournamentChampion';
 import TournamentSummaryCards from './components/TournamentSummaryCards';
 import TournamentLeaderboard from './components/TournamentLeaderboard';
 import TournamentPlayerPerformance from './components/TournamentPlayerPerformance';
@@ -117,6 +118,11 @@ function App() {
       <div className="container">
         {activeView === VIEWS.TOURNAMENT ? (
           <>
+            {/* Final results banner — the summer tournament has concluded */}
+            <ErrorBoundary name="SummerTournamentChampion">
+              <SummerTournamentChampion gameData={tournamentData2026} />
+            </ErrorBoundary>
+
             <ErrorBoundary name="TournamentSummaryCards">
               <TournamentSummaryCards gameData={tournamentData2026} />
             </ErrorBoundary>
