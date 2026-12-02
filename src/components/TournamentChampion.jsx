@@ -55,7 +55,7 @@ const TournamentChampion = ({ gameData, year }) => {
   }
 
   return (
-    <div className="card border-warning mb-4" style={{ background: 'var(--bs-warning-bg-subtle, #fff9e6)' }}>
+    <div className="card border-warning mb-4 champion-banner">
       <div className="card-header bg-warning text-dark text-center py-3">
         <h2 className="mb-1 fw-bold">{t('tournamentChampion.title', { year })}</h2>
         <div className="d-flex justify-content-center align-items-center gap-3 flex-wrap">
@@ -95,15 +95,15 @@ const TournamentChampion = ({ gameData, year }) => {
                 <div className="text-muted mb-3">{t('tournamentChampion.points')}</div>
                 <div className="d-flex gap-4 text-center">
                   <div>
-                    <div className="h5 text-success mb-0">{champion.wins}</div>
+                    <div className="h5 mb-0">{champion.wins}</div>
                     <small className="text-muted">{t('tournamentChampion.wins')}</small>
                   </div>
                   <div>
-                    <div className="h5 text-success mb-0">{(champion.winRate || 0).toFixed(1)}%</div>
+                    <div className="h5 mb-0">{(champion.winRate || 0).toFixed(1)}%</div>
                     <small className="text-muted">{t('tournamentChampion.winRate')}</small>
                   </div>
                   <div>
-                    <div className="h5 text-success mb-0">{champion.gamesPlayed}</div>
+                    <div className="h5 mb-0">{champion.gamesPlayed}</div>
                     <small className="text-muted">{t('tournamentChampion.gamesPlayed')}</small>
                   </div>
                 </div>
@@ -128,22 +128,22 @@ const TournamentChampion = ({ gameData, year }) => {
                     />
                   ))}
                 </div>
-                <h3 className="text-warning fw-bold mb-2">{bestTeam.players.join(' & ')}</h3>
-                <div className="display-5 text-warning fw-bold mb-1">
+                <h3 className="fw-bold mb-2">{bestTeam.players.join(' & ')}</h3>
+                <div className="display-5 fw-bold mb-1">
                   {bestTeam.wins}
                 </div>
                 <div className="text-muted mb-3">{t('tournamentChampion.wins')}</div>
                 <div className="d-flex gap-4 text-center">
                   <div>
-                    <div className="h5 text-warning mb-0">{bestTeam.totalPoints}</div>
+                    <div className="h5 mb-0">{bestTeam.totalPoints}</div>
                     <small className="text-muted">{t('tournamentChampion.points')}</small>
                   </div>
                   <div>
-                    <div className="h5 text-warning mb-0">{(bestTeam.winRate || 0).toFixed(1)}%</div>
+                    <div className="h5 mb-0">{(bestTeam.winRate || 0).toFixed(1)}%</div>
                     <small className="text-muted">{t('tournamentChampion.winRate')}</small>
                   </div>
                   <div>
-                    <div className="h5 text-warning mb-0">{bestTeam.gamesPlayed}</div>
+                    <div className="h5 mb-0">{bestTeam.gamesPlayed}</div>
                     <small className="text-muted">{t('tournamentChampion.gamesPlayed')}</small>
                   </div>
                 </div>
