@@ -95,15 +95,15 @@ const SummerTournamentChampion = ({ gameData }) => {
                 <div className="text-muted mb-3">{t('tournament.champion.points')}</div>
                 <div className="d-flex gap-4 text-center">
                   <div>
-                    <div className="h5 text-success mb-0">{champion.wins}</div>
+                    <div className="h5 mb-0">{champion.wins}</div>
                     <small className="text-muted">{t('tournament.champion.wins')}</small>
                   </div>
                   <div>
-                    <div className="h5 text-success mb-0">{(champion.winRate || 0).toFixed(1)}%</div>
+                    <div className="h5 mb-0">{(champion.winRate || 0).toFixed(1)}%</div>
                     <small className="text-muted">{t('tournament.champion.winRate')}</small>
                   </div>
                   <div>
-                    <div className="h5 text-success mb-0">{champion.gamesPlayed}</div>
+                    <div className="h5 mb-0">{champion.gamesPlayed}</div>
                     <small className="text-muted">{t('tournament.champion.gamesPlayed')}</small>
                   </div>
                 </div>
@@ -128,22 +128,22 @@ const SummerTournamentChampion = ({ gameData }) => {
                     />
                   ))}
                 </div>
-                <h3 className="text-warning fw-bold mb-2">{bestTeam.players.join(' & ')}</h3>
-                <div className="display-5 text-warning fw-bold mb-1">
+                <h3 className="fw-bold mb-2">{bestTeam.players.join(' & ')}</h3>
+                <div className="display-5 fw-bold mb-1">
                   {bestTeam.wins}
                 </div>
                 <div className="text-muted mb-3">{t('tournament.champion.wins')}</div>
                 <div className="d-flex gap-4 text-center">
                   <div>
-                    <div className="h5 text-warning mb-0">{bestTeam.totalPoints}</div>
+                    <div className="h5 mb-0">{bestTeam.totalPoints}</div>
                     <small className="text-muted">{t('tournament.champion.points')}</small>
                   </div>
                   <div>
-                    <div className="h5 text-warning mb-0">{(bestTeam.winRate || 0).toFixed(1)}%</div>
+                    <div className="h5 mb-0">{(bestTeam.winRate || 0).toFixed(1)}%</div>
                     <small className="text-muted">{t('tournament.champion.winRate')}</small>
                   </div>
                   <div>
-                    <div className="h5 text-warning mb-0">{bestTeam.gamesPlayed}</div>
+                    <div className="h5 mb-0">{bestTeam.gamesPlayed}</div>
                     <small className="text-muted">{t('tournament.champion.gamesPlayed')}</small>
                   </div>
                 </div>
