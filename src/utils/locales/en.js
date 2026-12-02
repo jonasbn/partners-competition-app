@@ -335,7 +335,7 @@ export default {
     "summaryCards": {
       "error": "Error loading statistics",
       "currentLeader": {
-        "title": "Current Leader",
+        "title": "Champion",
         "totalPoints": "Total Points",
         "ofMaxScore": "of max score",
         "gamesPlayed": "games played",

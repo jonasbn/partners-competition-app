@@ -335,7 +335,7 @@ export default {
     "summaryCards": {
       "error": "Fejl ved indlæsning af statistikker",
       "currentLeader": {
-        "title": "Nuværende Leder",
+        "title": "Mester",
         "totalPoints": "Samlede Point",
         "ofMaxScore": "af max score",
         "gamesPlayed": "spil spillet",
