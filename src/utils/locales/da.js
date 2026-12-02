@@ -286,8 +286,8 @@ export default {
       "noGames": "Ingen seneste spil"
     }
   },
-  "tournament2025": {
-    "title": "Partners Turnering 2025 — Slutresultater",
+  "tournamentChampion": {
+    "title": "Partners Turnering {{year}} — Slutresultater",
     "concluded": "Turnering Afsluttet",
     "dateRange": "{{start}} – {{end}}",
     "totalGames": "{{count}} spil spillet",

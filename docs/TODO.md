@@ -48,7 +48,7 @@ Improvements identified from a codebase review on 2026-06-12.
 
 - [ ] **Date formatting is locale-independent** — `formatDate` in `SimpleGamesCalendar` and `SimpleGamesList` hardcodes `dd/mm/yyyy`. It should use `toLocaleDateString` with the active i18n locale or a locale-aware format string.
 
-- [ ] **`TournamentChampion2025` is year-specific** — when a future tournament concludes, a new component would need to be created by hand. A single generic `TournamentChampion` component parameterised by year would avoid this.
+- [x] **`TournamentChampion2025` is year-specific** — when a future tournament concludes, a new component would need to be created by hand. A single generic `TournamentChampion` component parameterised by year would avoid this.
 
 ## Improvements to Implement
 

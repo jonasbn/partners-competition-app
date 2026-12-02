@@ -7,7 +7,7 @@ import SimpleSummaryCards from './components/SimpleSummaryCards';
 import SimpleTeamStatistics from './components/SimpleTeamStatistics';
 import SimplePlayerPerformance from './components/SimplePlayerPerformance';
 import SimpleGamesCalendar from './components/SimpleGamesCalendar';
-import TournamentChampion2025 from './components/TournamentChampion2025';
+import TournamentChampion from './components/TournamentChampion';
 import TournamentSummaryCards from './components/TournamentSummaryCards';
 import TournamentLeaderboard from './components/TournamentLeaderboard';
 import TournamentPlayerPerformance from './components/TournamentPlayerPerformance';
@@ -24,6 +24,10 @@ import { YearContext } from './utils/YearContext';
 import { ViewContext, VIEWS } from './utils/ViewContext';
 import { getGamesDataForYear } from './utils/dataUtils';
 import tournamentData2026 from './data/tournament_summer_2026.json';
+
+// Seasons that have concluded get a final-results champion banner.
+// Add a year here when its tournament is closed.
+const CONCLUDED_YEARS = [2025, 2026];
 
 function App() {
   const { t } = useTranslation();
@@ -147,10 +151,10 @@ function App() {
           </>
         ) : (
         <>
-        {/* Tournament 2025 Final Results — only shown when 2025 is selected */}
-        {selectedYear === 2025 && (
-          <ErrorBoundary name="TournamentChampion2025">
-            <TournamentChampion2025 gameData={currentYearData} />
+        {/* Final results banner — only shown for concluded years */}
+        {CONCLUDED_YEARS.includes(selectedYear) && (
+          <ErrorBoundary name="TournamentChampion">
+            <TournamentChampion gameData={currentYearData} year={selectedYear} />
           </ErrorBoundary>
         )}
 
