@@ -12,8 +12,8 @@ Runs on pushes and pull requests to `main`.
 | `lint`  | Runs `npm run lint` and `npm run oxlint`                                     |
 | `audit` | Runs `npm audit` on production dependencies, failing at moderate or higher   |
 
-The Codecov upload is allowed to fail. It uses the optional `CODECOV_TOKEN`
-secret.
+Coverage is not sent to an external service. The report is kept for 30 days as
+the `coverage-report` artifact.
 
 ## Dependency Audit (`audit.yml`)
 
