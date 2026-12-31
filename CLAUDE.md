@@ -33,7 +33,7 @@ npx vitest run src/test/components/Leaderboard.test.jsx
 ## Dependencies and coverage
 
 - `vitest`, `@vitest/coverage-v8` and `@vitest/ui` must share a major version; a mismatch fails `test:coverage` with `Expected string coverage payload, received object`. Dependabot groups them (`vitest` group in `.github/dependabot.yml`), so merge them as one PR.
-- No coverage thresholds are configured, so low coverage never fails CI, but a crashing `test:coverage` does (the `code-quality` jobs in `quality.yml` and `ci.yml` run it without `continue-on-error`; only the matrix step and the Codecov upload tolerate errors). `docs/TESTING.md` holds soft targets only.
+- No coverage thresholds are configured, so low coverage never fails CI, but a crashing `test:coverage` does (the `test` job in `ci.yml` runs it without `continue-on-error`; only the Codecov upload tolerates errors). `docs/TESTING.md` holds soft targets only.
 - After merging a Dependabot PR that touches `package-lock.json`, the other open ones conflict; comment `@dependabot rebase` instead of resolving by hand.
 
 ## Branch cleanup
@@ -62,7 +62,7 @@ PRs are squash-merged, so `git branch -d` refuses on merged branches and `git ch
 Two linters run side by side, not redundantly:
 
 - `eslint` (`eslint.config.js`) — scoped to `src/**/*.{js,jsx}`, excludes `src/test/**`, `build/**`, `coverage/**`. Owns React/hooks rules (`eslint-plugin-react`, `eslint-plugin-react-hooks`) and project-specific rule tuning (`no-console` allows `error`/`warn`/`debug`/`log`, matching `src/utils/logger.js`).
-- `oxlint` (`.oxlintrc.json`) — runs repo-wide including `src/test/**`. Enables the `react`, `jsx-a11y`, and `vitest` plugins on top of its defaults (`typescript`, `unicorn`, `oxc`) — none of those three are on by default upstream, despite this being a React + Vitest app. It has caught real bugs eslint's config missed, e.g. a silently-shadowed duplicate `place` key in the locale files. Both `npm run lint` and `npm run oxlint` run in CI (`.github/workflows/quality.yml`).
+- `oxlint` (`.oxlintrc.json`) — runs repo-wide including `src/test/**`. Enables the `react`, `jsx-a11y`, and `vitest` plugins on top of its defaults (`typescript`, `unicorn`, `oxc`) — none of those three are on by default upstream, despite this being a React + Vitest app. It has caught real bugs eslint's config missed, e.g. a silently-shadowed duplicate `place` key in the locale files. Both `npm run lint` and `npm run oxlint` run in CI (`.github/workflows/ci.yml`).
 
 When adding a new eslint rule already covered by oxlint's defaults, expect oxlint to report violations too — fix in place rather than suppressing, since both linters are treated as authoritative here. Known deferred oxlint findings (a11y/vitest, kept at `warning` so CI stays green) are tracked in `docs/TODO.md`.
 
@@ -113,7 +113,7 @@ The season view (year chosen via `YearSelector`) renders these components in thi
 
 ## Node Version
 
-Use Node v24 (see `.nvmrc`). CI tests against Node 22.x and 24.x.
+Use Node v24 (see `.nvmrc`). CI runs on Node 24.x only. The CI audit covers production dependencies; `.github/workflows/audit.yml` audits everything weekly.
 
 ## Documentation
 
