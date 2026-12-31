@@ -36,9 +36,13 @@ npx vitest run src/test/components/Leaderboard.test.jsx
 - No coverage thresholds are configured, so low coverage never fails CI, but a crashing `test:coverage` does (the `test` job in `ci.yml` runs it without `continue-on-error`). `docs/TESTING.md` holds soft targets only.
 - After merging a Dependabot PR that touches `package-lock.json`, the other open ones conflict; comment `@dependabot rebase` instead of resolving by hand.
 
+## Changes to main
+
+All changes reach `main` through a pull request; direct pushes are rejected, with no admin bypass. The `test`, `lint` and `audit` checks must pass. No approving review is required, as the repository has one maintainer. Squash is the only merge method.
+
 ## Branch cleanup
 
-PRs are squash-merged, so `git branch -d` refuses on merged branches and `git cherry` can show merged commits as unmerged. Confirm the PR state with `gh pr list --head <branch> --state all` and that the local tip equals the PR head, then use `git branch -D`. Branches pushed by Claude sessions are not auto-deleted on merge, so remove the remote copy with `git push origin --delete <branch>`.
+PRs are squash-merged, so `git branch -d` refuses on merged branches and `git cherry` can show merged commits as unmerged. Confirm the PR state with `gh pr list --head <branch> --state all` and that the local tip equals the PR head, then use `git branch -D`. GitHub deletes the remote branch on merge; run `git fetch --prune` to drop the stale tracking ref.
 
 ## Architecture
 
