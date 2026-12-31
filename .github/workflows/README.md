@@ -1,134 +1,38 @@
-# GitHub Actions CI/CD Workflows
+# GitHub Actions Workflows
 
-This repository contains three GitHub Actions workflows to ensure code quality and reliability:
+All jobs run on Node.js 24.x.
 
-## 🚀 Workflows Overview
+## CI (`ci.yml`)
 
-### 1. **CI Workflow** (`.github/workflows/ci.yml`)
+Runs on pushes and pull requests to `main`.
 
-**Comprehensive CI pipeline with multiple jobs**
+| Job     | What it does                                                                 |
+|---------|------------------------------------------------------------------------------|
+| `test`  | Runs the tests once with coverage, builds, uploads coverage and build output |
+| `lint`  | Runs `npm run lint` and `npm run oxlint`                                     |
+| `audit` | Runs `npm audit` on production dependencies, failing at moderate or higher   |
 
-- **Test Matrix**: Tests on Node.js 22.x and 24.x
-- **Security Auditing**: Runs `npm audit` to check for vulnerabilities
-- **Performance Testing**: Lighthouse CI integration (when configured)
-- **Code Coverage**: Codecov integration for coverage reporting
-- **Build Artifacts**: Uploads build artifacts for deployment
-- **Deployment Preview**: Creates preview deployments for pull requests
+The Codecov upload is allowed to fail. It uses the optional `CODECOV_TOKEN`
+secret.
 
-**Triggers**: Push to `main`/`develop`, Pull requests to `main`
+## Dependency Audit (`audit.yml`)
 
-### 2. **Test Workflow** (`.github/workflows/test.yml`)
+Runs `npm audit` on all dependencies, dev ones included, every Monday. It can
+also be started by hand from the Actions tab. GitHub disables scheduled
+workflows in public repositories after 60 days without repository activity.
 
-**Focused testing pipeline**
+## Other workflows
 
-- **Core Testing**: Runs the complete Vitest test suite (`npm run test:run`)
-- **Build Verification**: Ensures the app builds successfully
-- **Multi-Node Testing**: Tests across Node.js versions 22.x and 24.x
-- **Artifact Validation**: Verifies build output integrity
+- `markdownlint.yml` lints Markdown files when any of them change.
+- `zizmor.yml` analyses the workflows for security problems.
 
-**Triggers**: Push to `main`/`develop`, Pull requests to `main`
-
-### 3. **Code Quality Workflow** (`.github/workflows/quality.yml`)
-
-**Code quality and coverage analysis**
-
-- **Test Coverage**: Generates coverage reports using `npm run test:coverage`
-- **Coverage Artifacts**: Uploads coverage reports with 30-day retention
-- **Lint Checking**: Runs linting if available in package.json
-- **Format Checking**: Runs format checking if available in package.json
-- **Build Analysis**: Analyzes build output and file sizes
-
-**Triggers**: Push to `main`, Pull requests to `main`
-
-## 📊 Test Suite Integration
-
-All workflows use the existing Vitest test suite:
+## Running the checks locally
 
 ```bash
-# Run tests in CI mode (single run, no watch)
-npm run test:run
-
-# Run tests with coverage
-npm run test:coverage
-
-# Build the application
-npm run build
-```
-
-## 🔧 Available npm Scripts
-
-- `npm start` / `npm run dev` - Start development server with Vite
-- `npm run build` - Build production bundle
-- `npm run preview` - Preview production build
-- `npm test` - Run tests in watch mode
-- `npm run test:run` - Run tests once (CI mode)
-- `npm run test:coverage` - Run tests with coverage report
-
-## 📈 Test Coverage
-
-The workflows automatically generate and store test coverage reports:
-
-- **Current Test Files**: 13 test files
-- **Current Test Count**: 67 tests
-- **Test Categories**:
-  - Component tests (App, ErrorBoundary, SummaryCards, Leaderboard)
-  - Integration tests (full app rendering and behavior)
-  - Utility tests (data processing, avatar selection, theme context)
-  - Smoke tests (basic component rendering)
-
-## 🔒 Security Features
-
-- **Dependency Auditing**: Automatic security vulnerability scanning
-- **Production Audits**: High-severity vulnerability checks
-- **Artifact Security**: Secure upload and storage of build artifacts
-
-## 🚨 Status Badges
-
-Add these to your README.md to show CI status:
-
-```markdown
-![CI](https://github.com/jonasbn/partners-competition-app/workflows/CI/badge.svg)
-![Tests](https://github.com/jonasbn/partners-competition-app/workflows/Tests/badge.svg)
-![Code Quality](https://github.com/jonasbn/partners-competition-app/workflows/Code%20Quality/badge.svg)
-```
-
-## 🛠️ Configuration
-
-### Required Secrets (Optional)
-
-- `CODECOV_TOKEN` - For coverage reporting integration
-- `LHCI_GITHUB_APP_TOKEN` - For Lighthouse CI integration
-
-### Node.js Requirements
-
-- **Minimum**: Node.js 22.0.0
-- **Tested On**: Node.js 22.x, 24.x
-- **Package Manager**: npm 10.0.0+
-
-## 📋 Workflow Status
-
-| Workflow     | Purpose           | Node Versions | Coverage | Artifacts |
-|--------------|-------------------|---------------|----------|-----------|
-| CI           | Complete pipeline | 22, 24        | ✅        | ✅        |
-| Tests        | Core testing      | 22, 24        | ❌        | ❌        |
-| Code Quality | Quality analysis  | 22            | ✅        | ✅        |
-
-## 🏃‍♂️ Local Testing
-
-To run the same tests locally that run in CI:
-
-```bash
-# Install dependencies
 npm ci
-
-# Run all tests (CI mode)
-npm run test:run
-
-# Run tests with coverage
 npm run test:coverage
-
-# Build and verify
 npm run build
+npm run lint
+npm run oxlint
+npm audit --omit=dev --audit-level=moderate
 ```
-
-These workflows ensure that every commit and pull request maintains high code quality and passes all tests before merging.
